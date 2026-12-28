@@ -1,0 +1,59 @@
+# Xgo Nanobot Medical Designer v1000.0
+
+Educational simulator/designer software for nanobot **concepts** — by Joel Garland / Xgo. US$19 suggested.
+
+## Step-by-step guided tour inside the app
+Open `index.html` and start on the **Guide** section:
+1. Start with the idea
+2. Pick a size
+3. Choose material and propulsion
+4. Choose target and payload
+5. Add sensors
+6. Run the swarm simulation
+7. Work the safety checklist
+8. Export your design
+
+The guide has numbered steps, Back/Next, Restart, a progress bar, a step list, and an animated storyboard-style visual sequence (CSS animation of bots swimming through a vessel toward a target zone). It is labelled in-app as an **animated guide, not a real video file**.
+
+## Features
+- Design: name, size 10–1000 nm, material concept, propulsion type, educational target tissue, generic payload type, sensor concepts, swarm count
+- Size class, concept-readiness score, live design summary, random concept generator
+- Swarm simulation: canvas vessel diagram, flow speed, guidance strength, start/pause/reset, reached-target stats
+- Safety & research checklist: immune clearance, breakdown, exit, off-target, power, manufacturing, ethics, regulation
+- Export design JSON: refresh, copy, download
+- Learn section: nanometres, swarms, research challenges, space-medicine link
+- Realistic 3D animation (spec v1000.0): 3D pop-out rail buttons and an
+  animated stylised hero of concept nanobots swimming a vessel with 3D
+  depth (canvas, no external assets), keeping the step-by-step guide.
+  Pinch, wheel, +/− and reset zoom, drag pan, smooth motion, ~30fps
+  cap, reduced-motion static frame. Concept simulation only.
+- Left scrolling icon rail, phone-first dark terminal, everything in line, works offline, local only, no network calls
+
+## Honest limits
+- **Concept simulator only** for research and education
+- **Not a medical device**
+- **No instructions to build real medical nanobots**
+- **No dosage, diagnosis, or treatment claims**
+- Simulation is a cartoon model, not blood-flow physics
+- Real nanomedicine belongs in regulated labs, ethics-approved research, and clinical trials
+- Never test concepts on people or animals yourself
+
+## Run
+Open `index.html` in a browser. No install, no account.
+
+## Tests
+`node test.js`
+
+## Permission rule
+Ask first / open an issue before coding. Pull requests only, at least one approval from moelzy, and moelzy merges. See CONTRIBUTING.md.
+
+## Licence
+All Rights Reserved — Joel Garland / Xgo. See LICENSE.
+
+
+## Style + picture guide
+- Big transparent 3D realistic icon (`icon.webp`, AI-generated illustration) behind the title writing, spacey 3D icon buttons, smaller clearer font.
+- Labelled SVG picture diagram in Guide/Help: Design concept → Simulate swarm → Safety check → Export design.
+
+**Live demo:** https://mrj101-dotcom.github.io/Xgo-Nanobot-Medical-Designer/  
+**Repo:** https://github.com/mrj101-dotcom/Xgo-Nanobot-Medical-Designer
