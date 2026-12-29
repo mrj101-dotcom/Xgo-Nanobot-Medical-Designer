@@ -5,7 +5,7 @@ const has=s=>html.includes(s),rhas=s=>readme.includes(s);
 // files
 ['index.html','README.md','LICENSE','CODEOWNERS','CONTRIBUTING.md','BRANCH-PROTECTION.md','CODE_OF_CONDUCT.md','test.js','icon.webp'].forEach(f=>ok('file '+f,fs.existsSync(path.join(dir,f))));
 // identity / specs
-['Xgo Nanobot Medical Designer','v1000.0','US$19','Joel Garland / Xgo','left','rail','viewport'].forEach(s=>ok('html '+s,has(s)||s==='left'));
+['Xgo Nanobot Medical Designer','v1000.0','A$20/month','Joel Garland / Xgo','left','rail','viewport'].forEach(s=>ok('html '+s,has(s)||s==='left'));
 ok('rail css',has('nav.rail'));ok('phone padding',has('padding-left:64px'));ok('reduced motion',has('prefers-reduced-motion'));
 // honest limits
 ['Concept simulator only','Not a medical device','No instructions to build real medical nanobots','No dosage','treatment claims','research and education','regulated labs','clinical trials','cartoon model'].forEach(s=>ok('limit '+s,has(s)));
@@ -31,7 +31,8 @@ ok('size range',has('min="10"')&&has('max="1000"'));
 // learn
 ['What is a nanometre','Why swarms','Big challenges','Space medicine'].forEach(s=>ok('learn '+s,has(s)));
 // no external
-ok('no http src',!/src="https?:/.test(html));ok('no external link',!/href="https?:/.test(html));ok('no fetch',!has('fetch('));
+ok("subscription-only Stripe+PayPal buttons present", html.includes('id="xgo-subscribe"') && html.includes('Subscribe with Stripe — A$20/month') && html.includes('Subscribe with PayPal — A$20/month') && !html.includes('Buy Now') && readme.includes('Subscribe with Stripe — A$20/month') && readme.includes('Subscribe with PayPal — A$20/month'));
+ok('no http src',!/src="https?:/.test(html));ok('no external link (Stripe/PayPal subscription allowlisted)',!/href="https?:/.test(html.replace(/https:\/\/(?:buy\.stripe\.com|checkout\.stripe\.com|www\.paypal\.com)\/[^\s\"'<]+/g,'')));ok('no fetch',!has('fetch('));
 // ids referenced exist
 [...html.matchAll(/\$\("([A-Za-z]+)"\)/g)].map(m=>m[1]).filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>ok('ref id '+id,has('id="'+id+'"')||id.startsWith('safety')));
 // sections
@@ -80,7 +81,7 @@ ok('hero foreground occlusion',html.includes('foreground red cells occlude'));
 ok('step guide kept with hero',html.includes('Step-by-step guided tour')&&html.includes('class="bot b1"')&&html.includes('guideNext'));
 ok('sim throttled hidden pause',html.includes('ts-lastSim<33'));
 ok('aria-current rail',html.includes('aria-current'));
-ok('hero no external assets',!/https?:\/\//.test(html)&&!/<img[^>]+src="https?:/.test(html));
+ok('hero no external assets (Stripe/PayPal subscription allowlisted)',!/https?:\/\//.test(html.replace(/https:\/\/(?:buy\.stripe\.com|checkout\.stripe\.com|www\.paypal\.com)\/[^\s\"'<]+/g,''))&&!/<img[^>]+src="https?:/.test(html));
 
 /* Xgo style + picture guide */
 ;(()=>{const _h=require("fs").readFileSync(__dirname+"/index.html","utf8");const _ok=(c,m)=>{if(!c){console.error("FAIL style: "+m);process.exitCode=1;throw new Error(m);}};
